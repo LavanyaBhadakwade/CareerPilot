@@ -10,7 +10,6 @@ module.exports = {
         { provider: "greenhouse", token: "figma", name: "Figma" },
         { provider: "greenhouse", token: "duolingo", name: "Duolingo" },
         { provider: "greenhouse", token: "anthropic", name: "Anthropic" },
-        { provider: "lever", token: "spotify", name: "Spotify" },
         { provider: "lever", token: "palantir", name: "Palantir" },
         { provider: "ashby", token: "ramp", name: "Ramp" },
         { provider: "ashby", token: "notion", name: "Notion" },

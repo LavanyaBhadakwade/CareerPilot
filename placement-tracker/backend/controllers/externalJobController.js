@@ -157,7 +157,12 @@ const listBoards = guard(async (req, res) => {
 const addBoard = guard(async (req, res) => {
     const { provider, token } = parseBoardInput(req.body.provider, req.body.token);
 
-    const exists = await CompanyBoard.findOne({ user: req.userId, provider, token });
+    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const exists = await CompanyBoard.findOne({
+        user: req.userId,
+        provider,
+        token: new RegExp(`^${escaped}$`, "i")
+    });
 
     if (exists) {
         return res.status(400).json({ message: "You already follow this company" });

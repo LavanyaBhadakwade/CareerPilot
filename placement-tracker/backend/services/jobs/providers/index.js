@@ -53,6 +53,12 @@ const parseBoardInput = (providerInput, rawInput) => {
         throw new ProviderError(provider, "bad_request", "Invalid company board name");
     }
 
+    // Greenhouse and Lever slugs are lowercase; normalising stops "Anthropic"
+    // and "anthropic" being followed as two different companies
+    if (provider === "greenhouse" || provider === "lever") {
+        token = token.toLowerCase();
+    }
+
     return { provider, token };
 };
 

@@ -1,6 +1,7 @@
 const Job = require("../models/Job");
 const Application = require("../models/Application");
 const Interview = require("../models/Interview");
+const User = require("../models/User");
 
 const getDashboardStats = async (req, res, next) => {
     try {
@@ -52,7 +53,11 @@ const getDashboardStats = async (req, res, next) => {
             application: { $in: applicationIds }
         });
 
+        // Used by the dashboard to greet the logged-in user by name
+        const user = await User.findById(userId).select("name");
+
         res.json({
+            userName: user ? user.name : "",
             totalJobs,
             totalApplications,
             totalInterviews,

@@ -12,6 +12,7 @@ const {
 } = require("../utils/skillExtractor");
 const { matchJobs } = require("../utils/jobMatcher");
 const { analyzeWithAI } = require("../utils/aiAnalyzer");
+const { analyzeResume } = require("../utils/resumeAnalyzer");
 
 const DEFAULT_MIN_SCORE = 50;
 
@@ -147,7 +148,8 @@ const uploadResume = async (req, res, next) => {
                 roles: resume.roles,
                 summary: resume.summary,
                 analyzedBy: resume.analyzedBy,
-                uploadedAt: resume.uploadedAt
+                uploadedAt: resume.uploadedAt,
+                analysis: analyzeResume(resume.text, resume.skills, resume.roles)
             }
         });
     } catch (error) {
@@ -157,9 +159,16 @@ const uploadResume = async (req, res, next) => {
 
 const getResume = async (req, res, next) => {
     try {
-        const resume = await Resume.findOne({ user: req.userId }).select("-text");
+        const resume = await Resume.findOne({ user: req.userId });
 
-        res.json(resume);
+        if (!resume) {
+            return res.json(null);
+        }
+
+        // The stored text is analysed on the fly, so older resumes get a report too
+        const { text, ...rest } = resume.toObject();
+
+        res.json({ ...rest, analysis: analyzeResume(text, rest.skills, rest.roles) });
     } catch (error) {
         next(error);
     }
