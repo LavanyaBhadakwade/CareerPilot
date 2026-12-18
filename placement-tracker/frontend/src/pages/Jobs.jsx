@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import Navbar from "../components/Navbar";
 import { SOURCE_LABELS, formatSalary, safeUrl } from "../utils/jobFormat";
@@ -12,6 +13,7 @@ function Jobs() {
     const [role, setRole] = useState("");
     const [jobLocation, setJobLocation] = useState("");
     const [description, setDescription] = useState("");
+    const navigate = useNavigate();
     const [editingJob, setEditingJob] = useState(null);
 
     const fetchJobs = async () => {
@@ -308,6 +310,10 @@ function Jobs() {
                                 </div>
 
                                 <div className="button-group">
+                                    <button onClick={() => navigate(`/practice?job=${job._id}`)}>
+                                        Prepare
+                                    </button>
+
                                     {(!job.source || job.source === "manual") && (
                                         <button
                                             onClick={() =>

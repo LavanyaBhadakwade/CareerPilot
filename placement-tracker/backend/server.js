@@ -9,6 +9,7 @@ const authRoutes = require("./routes/authRoutes");
 const errorMiddleware = require("./middleware/errorMiddleware");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
+const practiceRoutes = require("./routes/practiceRoutes");
 const { startScheduler } = require("./services/jobs/jobSyncService");
 const cors = require("cors");
 
@@ -28,6 +29,7 @@ app.use("/api/interviews", interviewRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/resume", resumeRoutes);
+app.use("/api/practice", practiceRoutes);
 app.use(errorMiddleware);
 
 //MongoDB connection

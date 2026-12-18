@@ -9,6 +9,7 @@ import Applications from "./pages/Applications";
 import Interviews from "./pages/Interviews";
 import Resume from "./pages/Resume";
 import FindJobs from "./pages/FindJobs";
+import Practice from "./pages/Practice";
 
 function App() {
     return (
@@ -50,6 +51,15 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <Interviews />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/practice"
+                    element={
+                        <ProtectedRoute>
+                            <Practice />
                         </ProtectedRoute>
                     }
                 />

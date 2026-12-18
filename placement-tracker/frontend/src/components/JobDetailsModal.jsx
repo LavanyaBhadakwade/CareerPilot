@@ -1,10 +1,13 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import {
     WORKPLACE_LABELS, EMPLOYMENT_LABELS, SOURCE_LABELS,
     formatSalary, formatDate, formatExperience, expiredReasonText, safeUrl
 } from "../utils/jobFormat";
 
 function JobDetailsModal({ job, onClose, onSave, onTrack }) {
+    const navigate = useNavigate();
+
     // close on Escape
     useEffect(() => {
         const onKey = (e) => e.key === "Escape" && onClose();
@@ -123,6 +126,12 @@ function JobDetailsModal({ job, onClose, onSave, onTrack }) {
                             {isSaved ? "Saved ✓" : "Save job"}
                         </button>
                     )}
+
+                    <button
+                        onClick={() => navigate(`/practice?job=${job._id}`)}
+                    >
+                        🎯 Prepare for interview
+                    </button>
 
                     <button
                         onClick={() => onTrack(job)}

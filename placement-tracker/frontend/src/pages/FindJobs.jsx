@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import Navbar from "../components/Navbar";
 import JobDetailsModal from "../components/JobDetailsModal";
@@ -51,6 +52,7 @@ const toParams = (f, tab) => {
 };
 
 function FindJobs() {
+    const navigate = useNavigate();
     const [tab, setTab] = useState("discover");
     const [sources, setSources] = useState(null);
     const [boards, setBoards] = useState([]);
@@ -473,6 +475,10 @@ function FindJobs() {
                                                 {job.tracked ? "Tracked" : "Track"}
                                             </button>
                                         </div>
+
+                                        <button className="btn ghost" onClick={stop(() => navigate(`/practice?job=${job._id}`))}>
+                                            🎯 Prepare
+                                        </button>
 
                                         {applyUrl && !expired && (
                                             <a className="btn" href={applyUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
