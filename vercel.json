@@ -1,0 +1,20 @@
+{
+  "services": {
+    "frontend": {
+      "root": "placement-tracker/frontend/"
+    },
+    "backend": {
+      "root": "placement-tracker/backend/"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "frontend" }
+    }
+  ]
+}
