@@ -4,7 +4,8 @@
       "root": "placement-tracker/frontend/"
     },
     "backend": {
-      "root": "placement-tracker/backend/"
+      "root": "placement-tracker/backend/",
+      "entrypoint": "server.js"
     }
   },
   "rewrites": [
