@@ -18,7 +18,7 @@ const app = express();
 app.use(express.json());       //Main Route
 
 app.get("/", (req, res) => {
-    res.send("Placement Tracker app is running!");
+    res.send("Career Pilot app is running!");
 });
 
 //MIDDLEWARE

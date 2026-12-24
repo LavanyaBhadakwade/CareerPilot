@@ -58,7 +58,7 @@ const getJson = async (url, {
                 signal: controller.signal,
                 headers: {
                     Accept: "application/json",
-                    "User-Agent": "PlacementTracker/1.0 (job search tool)",
+                    "User-Agent": "Career Pilot/1.0 (job search tool)",
                     ...headers
                 }
             });

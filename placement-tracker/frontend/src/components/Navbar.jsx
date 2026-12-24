@@ -44,8 +44,8 @@ function Navbar() {
     return (
         <nav className="navbar">
             <div className="navbar-brand">
-                <span className="brand-mark">P</span>
-                <h2 className="navbar-title">Placement Tracker</h2>
+                <span className="brand-mark">C</span>
+                <h2 className="navbar-title">Career Pilot</h2>
             </div>
 
             <div className="navbar-links">
