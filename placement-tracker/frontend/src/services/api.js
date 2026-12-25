@@ -1,7 +1,9 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: import.meta.env.DEV ? "http://localhost:5000/api" : "/api"
+    baseURL: import.meta.env.DEV
+    ? "http://localhost:5000/api"
+    : "https://careerpilot-mjq1.onrender.com/api"
 });
 
 api.interceptors.request.use((config) => {
