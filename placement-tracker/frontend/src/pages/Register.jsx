@@ -73,7 +73,7 @@ function Register() {
 
             {success && <p className="success-message">{success}</p>}
 
-            <p>
+            <p className="auth-switch">
                 Already have an account?{" "}
                 <Link to="/login">Login</Link>
             </p>

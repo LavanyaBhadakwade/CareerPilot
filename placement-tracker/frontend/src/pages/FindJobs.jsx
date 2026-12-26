@@ -376,14 +376,14 @@ function FindJobs() {
                             </form>
 
                             <div className="pills">
-                                <button className={`pill ${filters.workplaceType === "remote" ? "on" : ""}`} onClick={() => toggle("workplaceType", "remote")}>Remote</button>
-                                <button className={`pill ${filters.workplaceType === "hybrid" ? "on" : ""}`} onClick={() => toggle("workplaceType", "hybrid")}>Hybrid</button>
-                                <button className={`pill ${filters.employmentType === "internship" ? "on" : ""}`} onClick={() => toggle("employmentType", "internship")}>Internship</button>
-                                <button className={`pill ${filters.employmentType === "full_time" ? "on" : ""}`} onClick={() => toggle("employmentType", "full_time")}>Full-time</button>
-                                <button className={`pill ${filters.hasSalary ? "on" : ""}`} onClick={() => updateFilter({ hasSalary: !filters.hasSalary })}>Salary shown</button>
-                                <button className={`pill ${filters.postedWithin === "7" ? "on" : ""}`} onClick={() => toggle("postedWithin", "7")}>Last 7 days</button>
-                                <button className="pill more" onClick={() => setShowMore((v) => !v)}>{showMore ? "Fewer filters" : "More filters"}</button>
-                                <button className="pill" onClick={() => setFilters(DEFAULT_FILTERS)}>Clear all</button>
+                                <button type="button" aria-pressed={filters.workplaceType === "remote"} className={`pill ${filters.workplaceType === "remote" ? "on" : ""}`} onClick={() => toggle("workplaceType", "remote")}>Remote</button>
+                                <button type="button" aria-pressed={filters.workplaceType === "hybrid"} className={`pill ${filters.workplaceType === "hybrid" ? "on" : ""}`} onClick={() => toggle("workplaceType", "hybrid")}>Hybrid</button>
+                                <button type="button" aria-pressed={filters.employmentType === "internship"} className={`pill ${filters.employmentType === "internship" ? "on" : ""}`} onClick={() => toggle("employmentType", "internship")}>Internship</button>
+                                <button type="button" aria-pressed={filters.employmentType === "full_time"} className={`pill ${filters.employmentType === "full_time" ? "on" : ""}`} onClick={() => toggle("employmentType", "full_time")}>Full-time</button>
+                                <button type="button" aria-pressed={filters.hasSalary} className={`pill ${filters.hasSalary ? "on" : ""}`} onClick={() => updateFilter({ hasSalary: !filters.hasSalary })}>Salary shown</button>
+                                <button type="button" aria-pressed={filters.postedWithin === "7"} className={`pill ${filters.postedWithin === "7" ? "on" : ""}`} onClick={() => toggle("postedWithin", "7")}>Last 7 days</button>
+                                <button type="button" aria-expanded={showMore} className="pill more" onClick={() => setShowMore((v) => !v)}>{showMore ? "Fewer filters" : "More filters"}</button>
+                                <button type="button" className="pill" onClick={() => setFilters(DEFAULT_FILTERS)}>Clear all</button>
                             </div>
 
                             {showMore && (

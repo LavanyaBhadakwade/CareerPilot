@@ -47,11 +47,25 @@ function Dashboard() {
     }, []);
 
     if (error) {
-        return <p>{error}</p>;
+        return (
+            <div className="dashboard">
+                <Navbar />
+                <div className="dashboard-content">
+                    <p className="error-message">{error}</p>
+                </div>
+            </div>
+        );
     }
 
     if (!stats) {
-        return <p>Loading dashboard...</p>;
+        return (
+            <div className="dashboard">
+                <Navbar />
+                <div className="dashboard-content">
+                    <p>Loading dashboard...</p>
+                </div>
+            </div>
+        );
     }
 
     const name = firstName(stats.userName);

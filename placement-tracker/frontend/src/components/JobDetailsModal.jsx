@@ -52,6 +52,7 @@ function JobDetailsModal({ job, onClose, onSave, onTrack }) {
                     </div>
 
                     <button
+                        type="button"
                         className="modal-close"
                         onClick={onClose}
                         aria-label="Close"
@@ -120,6 +121,7 @@ function JobDetailsModal({ job, onClose, onSave, onTrack }) {
 
                     {source !== "manual" && (
                         <button
+                            type="button"
                             className="secondary-button"
                             onClick={() => onSave(job)}
                         >
@@ -128,12 +130,14 @@ function JobDetailsModal({ job, onClose, onSave, onTrack }) {
                     )}
 
                     <button
+                        type="button"
                         onClick={() => navigate(`/practice?job=${job._id}`)}
                     >
                         🎯 Prepare for interview
                     </button>
 
                     <button
+                        type="button"
                         onClick={() => onTrack(job)}
                         disabled={job.tracked}
                     >

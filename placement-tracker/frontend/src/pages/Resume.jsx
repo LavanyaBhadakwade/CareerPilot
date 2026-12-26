@@ -152,7 +152,16 @@ function Resume() {
     const uploadZone = (
         <div
             className={`dropzone ${dragging ? "drag" : ""}`}
+            role="button"
+            tabIndex={0}
+            aria-label="Upload resume file. PDF, DOCX or TXT up to 5 MB"
             onClick={() => fileInput.current?.click()}
+            onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    fileInput.current?.click();
+                }
+            }}
             onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
             onDragLeave={() => setDragging(false)}
             onDrop={handleDrop}

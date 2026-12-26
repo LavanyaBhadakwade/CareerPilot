@@ -1,12 +1,11 @@
 /* Login / Register: split-screen layout in the Career Pilot theme (uses the variables from theme.css). */
 
 .au-page {
-    /* the app's #root is capped at 1200px wide; this page is full-bleed */
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
+    width: 100%;
     display: grid;
     grid-template-columns: minmax(380px, 46%) 1fr;
     min-height: 100vh;
+    min-height: 100dvh;
     background: var(--cream);
 }
 
@@ -250,12 +249,19 @@
 .au-foot a:hover { text-decoration: underline; }
 
 /* ---------- tablet / phone ---------- */
+@media (max-width: 1024px) {
+    .au-page { grid-template-columns: minmax(320px, 45%) 1fr; }
+    .au-brand { padding: 32px 28px; }
+    .au-hero h2 { font-size: 28px; }
+}
+
 @media (max-width: 900px) {
     .au-page { display: block; }
     .au-brand { display: none; }
 
     .au-main {
         min-height: 100vh;
+        min-height: 100dvh;
         justify-content: flex-start;
         padding: max(28px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
         background: linear-gradient(180deg, var(--g-100) 0, var(--cream) 220px);
@@ -264,4 +270,16 @@
     .au-mobile-logo { display: block; margin-bottom: 4px; }
     .au-card { padding: 26px 20px 22px; border-radius: 18px; }
     .au-card h1 { font-size: 24px; }
+    .au-toggle { width: 44px; height: 44px; }
+}
+
+@media (max-width: 425px) {
+    .au-main { padding: max(22px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom)); }
+    .au-card { padding: 22px 18px 20px; }
+}
+
+@media (max-width: 320px) {
+    .au-main { padding: max(18px, env(safe-area-inset-top)) 10px max(18px, env(safe-area-inset-bottom)); }
+    .au-card { padding: 18px 14px 16px; border-radius: 14px; }
+    .au-card h1 { font-size: 22px; }
 }
